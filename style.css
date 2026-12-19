@@ -12,7 +12,7 @@ h1
 }
 .topnav
 {
-    background-color            : #0A1128;
+    background-color            : #121212; /*#0A1128*/;
     overflow                    : hidden;
 }
 
@@ -31,7 +31,7 @@ body
 
 body
 {
-    background-color            : #fff;
+    background-color            : #121212; /* #fff */;
 }
 
 .content
@@ -46,8 +46,8 @@ body
 /* ============================= */
 .card
 {
-    background-color            : white;
-    box-shadow                  : 2px 2px 12px 1px rgba(140,140,140,.5);
+    background-color            : #121212;
+    box-shadow                  : 2px 2px 6px 1px rgba(97,97,97,0.5);/*2px 2px 12px 1px rgba(140,140,140,.5)*/;
     min-width                   : 0;
     text-align                  : center;
 }
@@ -139,6 +139,7 @@ body
     /* Preferably keep a 3:2 aspect ratio with central content horizontally and vertically */
     align-items                 : center;
     aspect-ratio                : 3 / 2;
+    color                       : white;
     display                     : flex;
     flex-direction              : column;
     justify-content             : center;
@@ -258,6 +259,11 @@ body
 {
     min-width                   : 6ch;
     text-align                  : right;
+}
+
+.background-dark
+{
+    color: #121212;
 }
 
 .stat-green
@@ -479,5 +485,6 @@ button:hover
 
 .text-box
 {
+    color                       : white;
     font-size                   : 1.8rem;
 }
