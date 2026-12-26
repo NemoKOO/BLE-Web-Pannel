@@ -8,57 +8,191 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>BLE Thermometer</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="icon" type="image/png" href="icon.png">
-        <link rel="stylesheet" type="text/css" href="style.css">
-        <meta charset="UTF-8">
+        <title>WEB BLE</title>
+        <meta   charset="UTF-8">
+        <meta   name="viewport"  content="width=device-width, initial-scale=1">
+        <link   rel="icon"       type="image/png" href="icon.png">
+        <link   rel="stylesheet" type="text/css"  href="style.css">
+	    <link   rel="stylesheet"                  href="https://www.w3schools.com/w3css/6/w3.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script><!-- 共用元件：只在這裡載入一次 -->
+        <script src="utilities.js"></script>
+    <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.js"></script>-->
     </head>
-    <body>
-        <div class="topnav">
-            <h1>BLE Thermometer</h1>
+
+    <body class="w3-container">
+	<!-- ================================================ TAB  BARS ================================================ -->
+        <div class="tabbar">
+            <a href="javascript:void(0)" onclick="switchPage('pnlThemtr', this);"
+            class="tablink w3-button w3-hover-green w3-padding w3-black">Thermometer</a>
+            <a href="javascript:void(0)" onclick="switchPage('pnlWtrPmp', this);"
+            class="tablink w3-button w3-hover-green w3-padding w3-black">Water Pump</a>
         </div>
-        <div class="content">
-            <div class="card-grid button-grid">
-                <div class="card button-card" >
-                    <div class="button-layout">
-                            <button id="btnConnect" class="connectButton"         > Connect </button>
-                            <button id="btnDisConn" class="disconnButton" disabled> Disconn </button>
+	<!-- ============================================= END OF TAB BARS ============================================= -->
+
+    <!-- ========================================== BLE THERMOMETER PAGE =========================================== -->
+        <div id="pnlThemtr" class="w3-container pannel" style="font-family: Arial, Helvetica, sans-serif;"> <!--style="display:none"-->
+            <div class="topnav">
+                <h1>Thermometer</h1>
+            </div>
+            <div class="content">
+                <div class="card-grid .button-grid">
+                    <div class="card button-card" >
+                        <div class="button-layout">
+                                <button id="pnlThemtr.btnConnect" class="connectButton"         > Connect </button>
+                                <button id="pnlThemtr.btnDisConn" class="disconnButton" disabled> Disconn </button>
+                        </div>
+                        <p class="gray-label ble-state">
+                            BLE state: <strong><span id="pnlThemtr.lblBleState" style="color:#d13a30;">Disconnected</span></strong>
+                        </p>
                     </div>
-                    <p class="gray-label ble-state">
-                        BLE state: <strong><span id="lblBleState" style="color:#d13a30;">Disconnected</span></strong>
-                    </p>
+                </div>
+                <div class="card-grid data-grid">
+                    <div class="card data-card">
+                        <h2>Ambient</h2>
+                        <p class="text-box">
+                            <strong><span id="pnlThemtr.tbxAmbT">--.- ℃</span></strong>
+                        </p>
+                        <p class="gray-label">
+                            <span id="pnlThemtr.lblAmbT"></span>
+                        </p>
+                    </div>
+                    <div class="card data-card">
+                        <h2>Sensor</h2>
+                        <p class="text-box">
+                            <strong><span id="pnlThemtr.tbxSplyU">-.-- V</span></strong>
+                        </p>
+                        <p class="gray-label">
+                            <span id="pnlThemtr.lblMcuT"></span>
+                        </p>
+                    </div>
+                    <div class="card data-card">
+                        <h2>Battery</h2>
+                        <p class="text-box">
+                            <strong><span id="pnlThemtr.tbxBattP">--.- %</span></strong>
+                        </p>
+                        <p class="gray-label">
+                            <span id="pnlThemtr.lblBattU"></span>
+                        </p>
+                    </div>
                 </div>
             </div>
-            <div class="card-grid data-grid">
-                <div class="card data-card">
-                    <h2>Ambient</h2>
-                    <p class="text-box">
-                        <strong><span id="tbxAmbT">--.- ℃</span></strong>
-                    </p>
-                    <p class="gray-label">
-                        <span id="lblAmbT"></span>
-                    </p>
+        <!--<script src="ble-themtr.js"></script>-->
+        </div>
+<!-- ========================================= END OF BLE THERMOMETER PAGE ========================================= -->
+
+<!-- =============================================== WATER PUMP PAGE =============================================== -->
+        <div id="pnlWtrPmp" class="w3-container pannel" style="display:none; font-family: Arial, Helvetica, sans-serif;">
+            <div class="topnav">
+                <h1>Water Pump</h1>
+            </div>
+            <div class="content">
+                <div class="card-grid button-grid">
+                    <div class="card button-card" >
+                        <h2 style="color:white;">Controller Information</h2>
+                        <div class="info-layout">
+                            <p class="gray-label ble-state">
+                                     CPU     <br><br><strong><span id="pnlWtrPmp.lblCPU" style="color:white;">n./a.</span></strong>
+                            </p>
+                            <p class="gray-label ble-state">
+                                     S/N     <br><br><strong><span id="pnlWtrPmp.lblDevSN" style="color:white;">n./a.</span></strong>
+                            </p>
+                            <p class="gray-label ble-state">
+                                     P/N     <br><br><strong><span id="pnlWtrPmp.lblDevPN" style="color:white;">n./a.</span></strong>
+                            </p>
+                        </div>
+                        <div class="info-layout">
+                            <p class="gray-label ble-state">
+                                    Build    <br><br><strong><span id="pnlWtrPmp.lblBuildVersion" style="color:white;">x.x.x</span></strong>
+                            </p>
+                            <p class="gray-label ble-state">
+                                     HAL     <br><br><strong><span id="pnlWtrPmp.lblHalVersion" style="color:white;">x.x.x</span></strong>
+                            </p>
+                            <p class="gray-label ble-state">
+                                    RTOS     <br><br><strong><span id="pnlWtrPmp.lblRtosVersion" style="color:white;">x.x.x</span></strong>
+                            </p>
+                        </div>
+                        <p class="gray-label ble-state" style="margin:12px 0px 24px 0px;">
+                            BLE state: <strong><span id="pnlWtrPmp.lblBleState" style="color:#d13a30;">Disconnected</span></strong>
+                        </p>
+                        <div class="button-layout">
+                                <button id="pnlWtrPmp.btnConnect" class="connectButton"         > Connect </button>
+                                <button id="pnlWtrPmp.btnDisConn" class="disconnButton" disabled> Disconn </button>
+                        </div>
+                    </div>
+
+                    <div class="card button-card">
+                        <h2 style="color:white;">Sensor   Calibration<br><br></h2>
+                    <!--
+                        <div class="button-layout">
+                            <div>
+                                <span class="calib-lable">Dry  Threshold </span>
+                                    <input type="range" id='trbDryThrd' min="0" value="19" max="100" style="margin:20px 0px 20px;"
+                                        onchange = "document.getElementById('trbMstrThrd').min = `${this.value}`"
+                                        oninput  = "document.getElementById('lblDryThrd').innerHTML = `${this.value}%`"/>
+                                <span class="calib-lable" id="lblDryThrd" style="font-size:1.6rem;margin:20px 0px 0px 0px;">19%</span>
+                            </div>
+                            <div>
+                                <span class="calib-lable">Moist Threshold </span>
+                                    <input type="range" id='trbMstrThrd' min="0" value="87" max="100" style="margin:20px 0px 20px;"
+                                        onchange = "document.getElementById('trbDryThrd').max = `${this.value}`"
+                                        oninput="document.getElementById('lblWetThrd').innerHTML = `${this.value}%`"/>
+                                <span class="calib-lable" id="lblWetThrd" style="font-size:1.6rem;margin:20px 0px 0px 0px;">87%</span>
+                            </div>
+                        </div>
+                    -->
+                        <div class="calib-layout">
+                            <strong><span class="calib-lable">Moisture in Dry-air:</span></strong>
+                                <input type="number" id='pnlWtrPmp.nudSnsrCalibLower' class="calib-input-lower" min= "2047" value="2095" max="4095"
+                                    onchange = "this.value = Math.min(Math.max(this.min, this.value), Math.min(document.getElementById('nudSnsrCalibUpper').value, this.max)-100);"/>
+                        </div>
+                        <div class="calib-layout">
+                            <strong><span class="calib-lable">Moisture in Water  :</span></strong>
+                                <input type="number" id='pnlWtrPmp.nudSnsrCalibUpper' class="calib-input-upper" min= "2047" value="2615" max="4095"
+                                    onchange = "this.value = Math.min(Math.max(Math.max(this.min, document.getElementById('nudSnsrCalibLower').value), this.value)+100, this.max);"/>
+                        </div>
+                        <p class="gray-label setting-state" style="margin:12px 0px 12px 0px;">
+                            <strong><span id="pnlWtrPmp.lblSettingState" style="color:#d13a30;"></span></strong>
+                        </p>
+                        <button id="pnlWtrPmp.btnSetting" class="connectButton"  style="margin:10px 0px 0px 0px;" disabled> Setting </button>
+                    </div>
                 </div>
-                <div class="card data-card">
-                    <h2>Sensor</h2>
-                    <p class="text-box">
-                        <strong><span id="tbxSplyU">-.-- V</span></strong>
-                    </p>
-                    <p class="gray-label">
-                        <span id="lblMcuT"></span>
-                    </p>
-                </div>
-                <div class="card data-card">
-                    <h2>Battery</h2>
-                    <p class="text-box">
-                        <strong><span id="tbxBattP">--.- %</span></strong>
-                    </p>
-                    <p class="gray-label">
-                        <span id="lblBattU"></span>
-                    </p>
+
+                <div class="card-grid data-grid">
+                    <div class="card data-card">
+                        <h2>Moisture</h2>
+                        <p class="text-box">
+                            <strong><span id="pnlWtrPmp.tbxMstr">--.- %</span></strong>
+                        </p>
+                        <p class="gray-label">
+                            <span id="pnlWtrPmp.lblMstr"></span>
+                        </p>
+                    </div>
+                    <div class="card data-card">
+                        <h2>MCU</h2>
+                        <p class="text-box">
+                            <strong><span id="pnlWtrPmp.tbxSplyU">-.-- V</span></strong>
+                        </p>
+                        <p class="gray-label">
+                            <span id="pnlWtrPmp.lblMcuT"></span>
+                        </p>
+                    </div>
+                    <div class="card data-card">
+                        <h2>Pump</h2>
+                        <p class="text-box">
+                            <strong><span id="pnlWtrPmp.tbxMotI">--.- A</span></strong>
+                        </p>
+                        <p class="gray-label">
+                            <span id="pnlWtrPmp.lblMotI"></span>
+                        </p>
+                    </div>
                 </div>
             </div>
+         <!--<script src="ble-pmp.js"></script>-->
+        </div>
+<!-- ============================================ END OF WATER PUMP PAGE =========================================== -->
+
+<!-- ================================================= STATISTICS ================================================== -->
+        <div style="font-family: Arial, Helvetica, sans-serif;">
             <p class="gray-label stats-line">
                 <span class="stats-group stats-rx">
                     <span class="stats-label">Recv / Total: </span>
@@ -99,6 +233,9 @@
                 Last received: <span id="lblTimestamp"></span>
             </p>
         </div>
+<!-- ============================================== END OF STATISTICS ============================================== -->
+
+<!-- ==================================================== FOOTER =================================================== -->
         <div class="footer" style="color:gray;">
             <p>
                 <a href="https://googlechrome.github.io/samples/web-bluetooth/" target="_blank">Web Bluetooth Samples</a>
@@ -110,504 +247,76 @@
                 <a href="https://www.chartjs.org" target="_blank">Chart.js</a> (<a href="https://github.com/chartjs/Chart.js/releases/" target="_blank">GitHub</a>, MIT licensed) built files are available on <a href="https://cdnjs.com/libraries/Chart.js" target="_blank">CDNJS</a>
             </p>
         </div>
-    <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/chart.js"></script>-->
-    <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.js"></script>-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+<!-- ================================================ END OF FOOTER ================================================ -->
     </body>
+
+<!-- ============================================= PAGE SWITCH / LOADER ============================================ -->
+    <!-- 放在 body 底部：此時 #Chart 已存在 -->
     <script>
-        // =============================================================================================================
-        //  DOM Elements
-        // =============================================================================================================
-        const btnConnect                = document.getElementById('btnConnect');
-        const btnDisConn                = document.getElementById('btnDisConn');
-        const lblAmbT                   = document.getElementById('lblAmbT');
-        const lblBattU                  = document.getElementById('lblBattU');
-        const lblBleState               = document.getElementById('lblBleState');
-        const lblByteRate               = document.getElementById('lblByteRate');
-        const lblCrcErrCnt              = document.getElementById('lblCrcErrCnt');
-        const lblFrameRxCnt             = document.getElementById('lblFrameRxCnt');
-        const lblLostRate               = document.getElementById('lblLostRate');
-        const lblMcuT                   = document.getElementById('lblMcuT');
-        const lblTimestamp              = document.getElementById('lblTimestamp');
-        const lblTotalRxCnt             = document.getElementById('lblTotalRxCnt');
-        const tbxAmbT                   = document.getElementById('tbxAmbT');
-        const tbxBattP                  = document.getElementById('tbxBattP');
-        const tbxSplyU                  = document.getElementById('tbxSplyU');
-
-        // =============================================================================================================
-        //  Configuration of Chart.js
-        // =============================================================================================================
-        const xValues = [];
-        const yValues = [];
-        const chartData =
+        const PANNEL_SCRIPTS =
         {
-            labels                      : xValues,
-            datasets                    :
-            [{
-                borderColor             : "rgba(27,138,148, 0.5)",
-                cubicInterpolationMode  : 'monotone',
-                data                    : yValues,
-                fill                    : false,
-                lineTension             : 0.4,
-                pointRadius             : 1
-            }]
+            pnlThemtr: "ble-themtr.js",
+            pnlWtrPmp: "ble-pmp.js"
         };
 
-        const chartConfig =
+        const scriptCache   = {};      // src -> Promise，確保每支 js 只載入一次
+        let   currentPannel = null;
+
+        function loadScript(src)
         {
-            type                : 'line',
-            data                : chartData,
-            options             :
+            if (!scriptCache[src])
             {
-                responsive      : true,
-                legend          : {display: false, position: 'top'},
-                title           :
+                scriptCache[src] = new Promise((resolve, reject) =>
                 {
-                    display     : false,
-                    fontSize    : 16,
-                    text        : "Temperature",
-                },
-                scales:
-                {
-                    xAxes:
+                    const s   = document.createElement("script");
+                    s.src     = src;
+                    s.onload  = resolve;
+                    s.onerror = () =>
                     {
-                        display : true,
-                        title   : { display: false, text: 'Time'},
-                        ticks   : { stepSize: 50 /* forces step size to be 50 units */ }
-                    },
-                    yAxes:
-                    {
-                        display : true,
-                        min     : -35,
-                        max     :  75,
-                        position: 'left',
-                        ticks   : { stepSize: 15 /* forces step size to be 15 units */ },
-                        title   : { display: true, text: '℃'},
-                        type    : 'linear'
-              //    },
-              //    y1:
-              //    {
-              //        display : true,
-              //        // grid line settings
-              //        grid    : { drawOnChartArea: false, /* only want the grid lines for one axis to show up*/ },
-              //        min     :   0,
-              //        max     : 100,
-              //        position: 'right',
-              //        ticks   : { stepSize: 15 /* forces step size to be 15 units */ },
-              //        title   : { display: true, text: '℃'},
-              //        type    : 'linear'
-                    }
-                }
-            }
-        };
-        const chartSnsrData             = new Chart(document.getElementById('Chart'), chartConfig);
-
-
-    // =================================================================================================================
-    //  Color Constants
-    // =================================================================================================================
-        const COLOR_POOR                = "#d13a30";
-        const COLOR_COLD                = "#4dbeee";
-        const COLOR_WARN                = "#fdb120";
-        const COLOR_GOOD                = "#77ac30";
-
-    // =================================================================================================================
-    //  Constants of Sensor Frame
-    // =================================================================================================================
-        const FRAME_HEADER_0            = 0x55;
-        const FRAME_HEADER_1            = 0x0F;
-        const FRAME_HEADER_LEN          = 2;
-        const FRAME_PAYLOAD_LEN         = 10;
-        const FRAME_CRC32_LEN           = 4;
-        const FRAME_LEN                 = FRAME_HEADER_LEN + FRAME_PAYLOAD_LEN + FRAME_CRC32_LEN;
-        const FRAME_CRC32_POLYNOMIAL    = 0x04C11DB7;
-
-    // =================================================================================================================
-    //  BLE Device Specs
-    // =================================================================================================================
-        const ble =
-        {
-            device              : null,
-            server              : null,
-            characteristic      : null,
-            namePrefix          : 'WLS',
-            sUUID               : '0000ffe0-0000-1000-8000-00805f9b34fb',
-            cUUID               : '0000ffe1-0000-1000-8000-00805f9b34fb',
-            connected           : false,
-            disconnectingByUser : false,            // Flag to indicate whether disconnecting request from the user
-            rxBuffer            : new Uint8Array(0),// Receive  buffer for handling fragmentation or concatenation of
-                                                    // notification packet from BLE Notify
-            sessionId           : 0,                // Invalidate old callbacks via increments when each connection
-            byteRate            : 0,
-            crcErrCnt           : 0,
-            frameRxCnt          : 0,
-            prevRxBytes         : 0,
-            totalRxBytes        : 0,
-            tmrTxTimeout        : null
-        };
-
-        console.clear();
-
-    // =================================================================================================================
-    //                                            BUTTONS EVENT LISTENER
-    // =================================================================================================================
-        // Connect Button (search for BLE Devices only if BLE is available)
-        btnConnect.addEventListener('click', (event) =>
-        {
-            // Check if BLE is available in your Browser
-            if (!navigator.bluetooth)
-            {
-                console.log('[ WARN ] %cWeb Bluetooth API is not available in this browser!', 'background-color: yellow; font-size: larger;', ...args);
-                lblBleState.innerHTML = "Web Bluetooth API is not available in this browser/device!";
-            }
-            else
-            {
-                console.log('[ INFO ] %cWeb Bluetooth API supported in this browser.', 'color: #24AF37;' );
-                connectToDevice();
-            }
-        });
-
-        // Disconnect Button
-        btnDisConn.addEventListener('click', (event) =>
-        {
-            if (ble.disconnectingByUser)
-            {
-                console.log('[ WARN ] %cDisconnecting is in progress', 'color: yellow;');
-                return;
-            }
-
-            console.log(`[ INFO ] Disconnecting Device: %c${ble.device.name}%c ...`, 'color: yellow;', '');
-
-            // Immediately prevent to process data from subsequent Notify
-            ble.disconnectingByUser = true;
-            ble.connected           = false;
-            ble.sessionId++;                             // Expired the current session
-            ble.rxBuffer            = new Uint8Array(0); // Clear the receive buffer to avoid using stale data on next connection
-
-            lblBleState.innerHTML   = `Disconnecting ${ble.device.name} ...`;
-            lblBleState.style.color = "#ffd800";
-
-            // Remove the callback of Notify to prevent it from being triggered later
-            ble.characteristic.removeEventListener("characteristicvaluechanged", processNotifyCharacteristic);
-
-            ble.characteristic.stopNotifications()
-            .then(() =>
-            {
-                console.log("[ INFO ] Un-subscribed Notify");
-                return ble.server.disconnect();
-            })
-            .then(() =>
-            {
-                if ( ble.device.gatt &&  ble.device.gatt.connected)
-                {
-                    device.gatt.disconnect();
-                    console.log("[ INFO ] GATT Disconnected");
-                }
-
-                finalizeBleDisconnect(true);
-            })
-            .catch(error =>
-            {
-                console.log(`[ ERRO ] %cStopped Notifications: ${error}`, "color: red;");
-                finalizeBleDisconnect(true);
-            });
-
-            // Worst Case handling:
-            // In certain situations, 'gattservicedisconnected' event may not trigger as expected
-            setTimeout(() =>
-            {
-                if (ble.disconnectingByUser) finalizeBleDisconnect(true);
-            }, 500);
-        });
-
-    // =================================================================================================================
-    //                                            OPERATIONAL FUNCTIONS
-    // =================================================================================================================
-        // Connect to BLE Device and Enable Notifications
-        function connectToDevice()
-        {
-            //https://developer.mozilla.org/en-US/docs/Web/API/Bluetooth/requestDevice#filters
-            console.log('[ INFO ] Connecting to Bluetooth Device ...');
-            navigator.bluetooth.requestDevice({
-              //filters: [{name: deviceName}],
-                filters:
-                [
-                //{name      : ble.devName},
-                  {namePrefix: ble.namePrefix},
-                  {services: [0xffe0, 0xfff0]},
-                  {services: ["0000ffe0-0000-1000-8000-00805f9b34fb"]},
-                  {services: ["0000fff0-0000-1000-8000-00805f9b34fb"]},
-                ],
-                optionalServices: [ble.sUUID]
-            })
-            .then(device =>
-            {
-                ble.device = device;
-                console.log(`[ INFO ] Selected Device: %c${ble.device.name}`, 'background-color: #1A3A8C; font-size: larger;');
-                lblBleState.innerHTML   = `Connecting ${ble.device.name} ...`;
-                lblBleState.style.color = "#ffd800";
-              //device.addEventListener('gattservicedisconnected', onDisconnected);
-                device.addEventListener('gattserverdisconnected', (event) =>
-                {
-                    console.log(`[ WARN ] GATT Server OFFLINE: ${ble.device.name}`);
-                    finalizeBleDisconnect(ble.disconnectedByUser);
+                        delete scriptCache[src];          // 失敗時允許重試
+                        reject(new Error("Failed to load " + src));
+                    };
+                    document.body.appendChild(s);
                 });
-                return device.gatt.connect();
-            })
-            .then(server =>
-            {
-                ble.server = server;
-                console.log('[ INFO ] Connected to GATT Server');
-                return ble.server.getPrimaryService(ble.sUUID);
-            })
-            .then(service =>
-            {
-                bleService = service;
-                console.log(`[ INFO ] Service: %c${service.uuid}`, 'background-color: #1A3A8C;');
-                return service.getCharacteristic(ble.cUUID);
-            })
-            .then(characteristic =>
-            {
-                console.log(`[ INFO ]   +-- RxCharacteristic: %c${characteristic.uuid}`, 'background-color: #1A3A8C;');
-                if (!characteristic.properties.notify) throw new Error('Notify is not available!');
-
-                ble.characteristic      = characteristic;
-                ble.connected           = true;
-                ble.crcErrCnt           = 0;
-                ble.disconnectingByUser = false;
-                ble.byteRate            = 0;
-                ble.frameRxCnt          = 0;
-                ble.prevRxBytes         = 0;
-                ble.totalRxBytes        = 0;
-                ble.rxBuffer            = new Uint8Array(0);
-                ble.sessionId++; // Generate new ID for each connection
-                ble.tmrByteRate         = setInterval(() =>
-                {
-                    ble.byteRate    = (ble.totalRxBytes - ble.prevRxBytes) / 1000.0;
-                    ble.prevRxBytes = ble.totalRxBytes;
-                }, 1000);;
-
-                characteristic.addEventListener('characteristicvaluechanged', processNotifyCharacteristic);
-                characteristic.startNotifications();
-                console.log(`[ INFO ]   +---- %cSubscribed Notify`, 'color: #24AF37;');
-
-                btnConnect.disabled     = true;
-                btnDisConn.disabled     = false;
-                lblBleState.innerHTML   = ble.device.name;
-                lblBleState.style.color = "#24AF37";
-
-                xValues.length = 0; // Clear the array with most efficient way
-                yValues.length = 0; // Clear the array with most efficient way
-                chartSnsrData.data.datasets.forEach(dataset => {dataset.data.pop();});
-                chartSnsrData.update();
-
-              //return characteristic.readValue();
-            })
-            .catch(error =>
-            {
-                console.log(`[ ERRO ] %c${error}`, 'color: red;');
-            })
+            }
+            return scriptCache[src];
         }
 
-        function processNotifyCharacteristic(event)
+        async function switchPage(pnlName, tabBtn)
         {
-            const currentSessionId = ble.sessionId;
+            if (currentPannel === pnlName) return;
 
-            // Ignore this notify since disconnecting request by user
-            if (isBleSessionExpired(currentSessionId)) { console.log('[ WARN ] %cIGNORED NOTIFY : disconnectingByUser!', 'color: yellow;'); return; }
+            // 1) 切換 Panel 顯示
+            document.querySelectorAll(".pannel").forEach(p => p.style.display = "none");
+            document.getElementById(pnlName).style.display = "block";
 
-            // Receive bytes from Notification
-            const recvData    = event.target.value;
-            if (!recvData || 0 === recvData.byteLength){ console.log('[ WARN ] %cIGNORED NOTIFY : emptyRecvData!', 'color: yellow;');  return; }
+            // 2) TabBar 高亮（w3.css）
+            document.querySelectorAll(".tablink").forEach(t => t.classList.remove("w3-green"));
+            if (tabBtn) tabBtn.classList.add("w3-green");
 
-            ble.totalRxBytes += recvData.byteLength;
-          //console.log(`[ INFO ] recvData(offs, len) = (${recvData.byteOffset}, ${recvData.byteLength})`);
-
-            const recvBytes  = new Uint8Array(recvData.buffer, recvData.byteOffset, recvData.byteLength);
-            if (isBleSessionExpired(currentSessionId)) { console.log('[ WARN ] %cIGNORED NOTIFY : sessionExpired!', 'color: yellow;'); return; }
-          //console.log('[ INFO ] Received Bytes:', bytesToHex(recvBytes));
-
-            // Append bytes to 'ble.rxBuffer'
-            const concatResult  = new Uint8Array(ble.rxBuffer.length + recvBytes.length);
-            concatResult.set(ble.rxBuffer, 0);
-            concatResult.set(recvBytes, ble.rxBuffer.length);
-            ble.rxBuffer        = concatResult;
-
-            // Parse byte-stream
-            while (ble.rxBuffer.length >= FRAME_LEN && !isBleSessionExpired(currentSessionId))
+            // 3) 釋放上一個 Panel 的資源（Chart、計時器……）
+            const modules = window.PannelModules || {};
+            if (currentPannel && modules[currentPannel])
             {
-                // Searching Frame Header
-                for (let i = 0; i <= ble.rxBuffer.length - FRAME_HEADER_LEN; i++)
-                {
-                    // Frame Header is mismatched
-                    if ( ble.rxBuffer[i] != FRAME_HEADER_0 || ble.rxBuffer[i + 1] != FRAME_HEADER_1) continue;
+                modules[currentPannel].destroy();
+            }
+            currentPannel = pnlName;
 
-                    ble.rxBuffer = ble.rxBuffer.slice(i);       // Discard data before valid frame header
-                    if (ble.rxBuffer.length < FRAME_LEN) return;// Waiting for next package if insufficient data for one complete frame
-
-                    const frame = ble.rxBuffer.slice(0, FRAME_LEN);
-                    if (!checkCrc32(FRAME_CRC32_POLYNOMIAL, new Uint32Array(frame.buffer)))
-                    {
-                        ble.rxBuffer = ble.rxBuffer.slice(2);   // Discard this frame header to re-searching valid frame header
-                        console.log(`[ WARN ] %cCRC32 FAILED! => [ ${bytesToHex(frame)} ]`, 'color: yellow;');
-                        ble.crcErrCnt++;
-                        continue;
-                    }
-
-                    ble.frameRxCnt++;
-                    if ( isBleSessionExpired(currentSessionId) ) { console.log(`[ WARN ] %cIGNORED NOTIFY : sessionExpired!`, 'color: yellow;'); return; }
-
-                    ble.rxBuffer = ble.rxBuffer.slice(FRAME_LEN); // Remove the processed frame
-
-                    refreshElements(frame.slice(FRAME_HEADER_LEN, FRAME_HEADER_LEN + FRAME_PAYLOAD_LEN));
-                }
-
-                // If Frame header isn't found, reserve the last FRAME_HEADER_0 to avoid header bytes being split across packets
-                ble.rxBuffer = (FRAME_HEADER_0 === ble.rxBuffer[ble.rxBuffer.length - 1])
-                                ? ble.rxBuffer.slice(ble.rxBuffer.length - 1) : new Uint8Array(0);
+            // 4) 按需載入並初始化目前 Panel
+            try
+            {
+                await loadScript(PANNEL_SCRIPTS[pnlName]);
+                if (currentPannel !== pnlName) return;   // 載入期間使用者又切走了
+                window.PannelModules[pnlName].init(document.getElementById("Chart"));
+            }
+            catch (err)
+            {
+                console.error(err);
             }
         }
 
-        function isBleSessionExpired(sessionId)
-        {
-            return (sessionId !== ble.sessionId || ble.disconnectingByUser || !ble.connected);
-        }
-
-        function finalizeBleDisconnect(disconnectedByUser = false)
-        {
-            if (ble.characteristic)    ble.characteristic.removeEventListener("characteristicvaluechanged",
-                                                                             processNotifyCharacteristic);
-            if (ble.tmrByteRate)       { clearInterval(ble.tmrByteRate); ble.tmrByteRate = null; }
-
-            ble.connected           = false;
-            ble.disconnectingByUser = false;
-          //ble.device              = null;
-            ble.characteristic      = null;
-            ble.rxBuffer            = new Uint8Array(0);// Flush received buffer
-            ble.byteRate            = 0;
-            ble.crcErrCnt           = 0;
-            ble.frameRxCnt          = 0;
-            ble.prevRxBytes         = 0;
-            ble.totalRxBytes        = 0;
-            ble.sessionId++;                            // Force session expired
-
-            // Update UI Elements
-            btnDisConn.disabled     = true;
-            btnConnect.disabled     = false;
-
-            if (disconnectedByUser)
-            {
-                lblBleState.innerHTML   = "DISCONNECTED";
-                lblBleState.style.color = "#d13a30";
-                console.log('[ INFO ] Finalized BLE disconnect');
-            }
-            else
-            {
-                lblBleState.innerHTML   = `${ble.device.name} OFFLINE`;
-                lblBleState.style.color = "#d13a30";
-                console.log('[ WARN ] %cBLE DEVICE OFFLINE!', 'color: yellow; font-size: larger;');
-            }
-            ble.device              = null;
-            console.log('[ INFO ] Device Disconnected');
-        }
-
-        function refreshElements(payload)
-        {
-            const sensorData        = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-            let   battP             = (sensorData.getUint16(0, true) >>> 6) * 1e-1;
-            let   ambT              =  sensorData.getUint16(2, true)        * 1e-1;
-            let   mcuT              =  sensorData.getUint16(4, true)        * 1e-1;
-            let   splyU             =  sensorData.getUint16(6, true)        * 1e-3;
-            let   battU             =  sensorData.getUint16(8, true)        * 1e-3;
-          //console.log('[ INFO ] Payload:', bytesToHex(payload));
-
-            lblAmbT.innerHTML       = `( ${(1.8*ambT+32).toFixed(1)} ℉ )`;
-            lblBattU.innerHTML      = `( ${battU.toFixed(2)} V )`;
-            lblByteRate.innerHTML   = ` ${ble.byteRate.toFixed(2)} KB/s `;
-            lblCrcErrCnt.innerHTML  = `${ble.crcErrCnt}`;
-            lblFrameRxCnt.innerHTML = `${ble.frameRxCnt}`;
-            lblLostRate.innerHTML   = `${(100.0*ble.crcErrCnt/(ble.frameRxCnt+ble.crcErrCnt)).toFixed(2)}%`;
-            lblMcuT.innerHTML       = `( ${mcuT.toFixed(1)} ℃ )`;
-            lblTotalRxCnt.innerHTML = `${ble.frameRxCnt+ble.crcErrCnt}`;
-            tbxAmbT.innerHTML       = `${ambT.toFixed(1)} ℃`;
-            tbxAmbT.style.color     = (ambT > 40) ? COLOR_POOR : ((ambT < 18) ? COLOR_COLD : ((ambT > 29) ? COLOR_WARN : COLOR_GOOD));
-            tbxBattP.innerHTML      = `${battP.toFixed(1)} %`;
-            tbxBattP.style.color    = (battP > 20) ? COLOR_GOOD : COLOR_POOR;
-            tbxSplyU.innerHTML      = `${splyU.toFixed(2)} V`;
-            tbxSplyU.style.color    = (splyU > 2.9) ? COLOR_POOR : ((splyU < 2.7) ? COLOR_WARN : COLOR_GOOD);
-            lblTimestamp.innerHTML  = getDateTime();
-
-
-            xValues.push(ble.frameRxCnt);
-            yValues.push(ambT);
-            chartSnsrData.update();
-        }
-
-    // =================================================================================================================
-    //                                               HELPER FUNCTIONS
-    // =================================================================================================================
-        function bytesToHex(bytes)
-        {
-            return Array.from(bytes).map(byte => byte.toString(16).padStart(2, "0").toUpperCase()).join(" ");
-        }
-
-        function u8ToHex(data)
-        {
-            return data.toString(16).toUpperCase().padStart(2, "0");
-        }
-
-        function u16ToHex(data)
-        {
-            return data.toString(16).toUpperCase().padStart(4, "0");
-        }
-
-        function u32ToHex(data)
-        {
-            return data.toString(16).toUpperCase().padStart(8, "0");
-        }
-
-        function checkCrc32(poly, dwords)
-        {
-        //  https://www.lddgo.net/en/encrypt/crc
-            let crc = 0xFFFFFFFF ^ dwords[0];
-
-            for (let i = 0; i < dwords.length; crc ^= dwords[++i])
-            {
-                for (let j = 0; j < 32; j++) crc = (crc&0x80000000) ? poly ^ (crc << 1) : crc << 1; ;
-            }
-
-            return (0 === crc);
-        }
-
-        function getDateTime()
-        {
-            var currentdate = new Date();
-            var day     = ("00" + currentdate.getDate()).slice(-2); // Convert day to string and slice
-            var month   = ("00" + (currentdate.getMonth() + 1)).slice(-2);
-            var year    = currentdate.getFullYear();
-            var hours   = ("00" + currentdate.getHours()).slice(-2);
-            var minutes = ("00" + currentdate.getMinutes()).slice(-2);
-            var seconds = ("00" + currentdate.getSeconds()).slice(-2);
-
-            var datetime = year + "/" + month + "/" + day + " at " + hours + ":" + minutes + ":" + seconds;
-
-            return datetime;
-        }
-
-        function LOG_INFO(msg, ...args)
-        {
-            console.log(`[ INFO ] ${msg}`, ...args);
-        }
-
-        function LOG_WARN(msg, ...args)
-        {
-            console.log(`[ WARN ] %c${msg}`, "color: yellow;", ...args);
-        }
-
-        function LOG_ERROR(msg, ...args)
-        {
-            console.log(`[ ERRO ] %c${msg}`, "color: red;", ...args);
-        }
-
+        // 預設顯示 TabBar 1
+        switchPage("pnlWtrPmp", document.querySelector(".tablink"));
     </script>
+<!-- ========================================= END OF PAGE SWITCH / LOADER ========================================= -->
 </html>

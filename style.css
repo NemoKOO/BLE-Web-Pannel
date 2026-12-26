@@ -52,7 +52,7 @@ body
     text-align                  : center;
 }
 /* ============================= */
-/*         Generic grid          */
+/*           Card grid           */
 /* ============================= */
 .card-grid
 {
@@ -67,15 +67,16 @@ body
 /* ============================= */
 /*          Button card          */
 /* ============================= */
+
 .button-grid
 {
-    /* Ensure the total width matches the width of three data cards below.
-       If it's too narrow, .content will provide horizontal scrolling. */
-    grid-template-columns       : 1fr;  /*repeat(3, minmax(0, 1fr));*/
+  /*grid-template-columns       : 1fr; */
+    grid-template-columns       : repeat(2, minmax(0, 1fr)); /* Always keep two columns */
     min-width                   : 0;    /* Ensure button card to follow the width of screen */
     max-width                   : 800px;
     width                       : 100%;
 }
+
 .button-card
 {
     align-items                 : center;
@@ -108,6 +109,44 @@ body
     width                       : 100%;
 }
 
+.button-card .calib-layout
+{
+    align-items                 : center;
+    display                     : flex;
+    flex-direction              : row;
+    grid-template-columns       : repeat(2, minmax(0, 1fr));/* 兩個 Calib Elements 始終橫向排列。
+                                                               每個 Calib Elements 平分可用寬度。*/
+    gap                         : clamp(12px, 6vw, 28px);   /* 間距隨螢幕自適應。
+                                                               桌面端間距更舒展，手機端自動縮小*/
+    justify-content             : center;
+    margin                      : auto;/*0 0 18px 0;*/
+    min-width                   : 0;
+    padding                     : 0;
+    width                       : min(100%, 420px);         /* 控制 Calib Elements 區域最大寬度。
+                                                               在桌面上不要拉得太寬，在手機上自動佔滿可用寬度。*/
+    max-width                   : 420px;
+    width                       : 100%;
+}
+
+.button-card .info-layout
+{
+    align-items                 : center;
+    display                     : flex;
+    flex-direction              : row;
+    grid-template-columns       : repeat(3, minmax(0, 1fr));/* 三個 Lable 始終橫向排列。
+                                                               每個 Lable 平分可用寬度。*/
+    gap                         : clamp(24px, 6vw, 56px);   /* 間距隨螢幕自適應。
+                                                               桌面端間距更舒展，手機端自動縮小*/
+    justify-content             : center;
+    margin                      : 0 0 18px 0;
+    min-width                   : 0;
+    padding                     : 0;
+    width                       : min(100%, 420px);         /* 控制 Lable 區域最大寬度。
+                                                               在桌面上不要拉得太寬，在手機上自動佔滿可用寬度。*/
+    max-width                   : 420px;
+    width                       : 100%;
+}
+
 /* Button 'card' Font Style */
 .button-card .gray-label
 {
@@ -128,6 +167,8 @@ body
 /* ============================= */
 .data-grid
 {
+    /* Ensure the total width matches the width of three data cards below.
+       If it's too narrow, .content will provide horizontal scrolling. */
 /*  grid-template-columns       : repeat(auto-fit, minmax(200px, 1fr));  */
     grid-template-columns       : repeat(3, minmax(0, 1fr)); /* Always keep three columns */
     min-width                   : 0;
@@ -171,7 +212,7 @@ body
 }
 
 /* ============================= */
-/*            Chart      */
+/*             Chart             */
 /* ============================= */
 .chart-grid
 {
@@ -276,6 +317,26 @@ body
     color: #d13a30;
 }
 
+/* ============================= */
+/*            Tab Bar            */
+/* ============================= */
+.tabbar
+{
+    margin                      : 0 auto;       /* ✅ 新增：在寬螢幕上置中 */
+    display                     : flex;
+    flex-wrap                   : wrap;         /* 放不下時才換行 */
+    max-width                   : 800px;
+    width                       : 100%;
+}
+
+.tabbar .tablink
+{
+    flex                        : 1 1 0;        /* 能放下時平均分配寬度 */
+    min-width                   : max-content;  /* 寬度不能小於文字本身 → 文字不會被截斷 */
+    text-align                  : center;
+    white-space                 : nowrap;       /* 文字本身不換行 */
+}
+
 /* 窄螢幕優化 */
 @media screen and (max-width: 640px)
 {
@@ -305,6 +366,43 @@ body
         min-height              : 40px;
         max-height              : 46px;
         padding                 : 0 10px;
+    }
+    .button-card .info-layout
+    {
+        gap                     : clamp(18px, 7vw, 36px);
+        margin-bottom           : 18px;
+        width                   : min(100%, 360px);
+    }
+
+    .button-card .calib-layout
+    {
+        gap                     : clamp(8px, 6vw, 16px);
+        margin-bottom           : 18px;
+        width                   : min(100%, 360px);
+    }
+
+    .button-card .calib-lable
+    {
+        align-items             : left;
+        color                   : gray;
+        font-size               : clamp(14px, 1.5vw, 16px);
+      /*margin                  : 10px 0 0 0;*/
+    }
+
+    .button-card .calib-input-lower
+    {
+        font-size               : clamp(20px, 1.6vw, 24px);
+        margin                  : 10px 0px 10px 0px;
+        text-align              : center;
+        width                   : 60px;
+    }
+
+    .button-card .calib-input-upper
+    {
+        font-size               : clamp(20px, 1.6vw, 24px);
+        margin                  : 10px 0px 10px 4px;
+        text-align              : center;
+        width                   : 60px;
     }
 
     .data-card
@@ -377,6 +475,34 @@ body
         height                  : 40px;
         padding                 : 0;
     }
+    .button-card .info-layout
+    {
+        gap                     : 16px;
+    }
+
+    .button-card .calib-lable
+    {
+        align-items             : left;
+        color                   : gray;
+        font-size               : 14px;
+      /*margin                  : 10px 0 0 0;*/
+    }
+
+    .button-card .calib-input-lower
+    {
+        font-size               : 16px;
+        margin                  : 10px 0px 10px 0px;
+        text-align              : center;
+        width                   : 48px;
+    }
+
+    .button-card .calib-input-upper
+    {
+        font-size               : 16px;
+        margin                  : 10px 0px 10px 4px;
+        text-align              : center;
+        width                   : 48px;
+    }
 
     .data-card
     {
@@ -413,6 +539,25 @@ body
     .stat-lost-rate
     {
         min-width               : 5ch;
+    }
+}
+
+/* 小螢幕：縮小左右內距和字級，讓一行能容納更多內容 */
+@media (max-width: 600px) 
+{
+    .tabbar .tablink
+    {
+    /* 小螢幕：縮小左右內距和字級，讓一行能容納更多內容 */
+        font-size               : 15px;
+        padding                 : 8px 6px !important;   /* 覆蓋 w3-padding 的 8px 16px */
+
+    }
+}
+@media (max-width: 320px) 
+{
+    .tabbar .tablink 
+    {
+        font-size: 13px;
     }
 }
 
@@ -481,6 +626,29 @@ button:hover
 {
     color                       : #bebebe;
     font-size                   : 1rem;
+}
+
+.calib-lable
+{
+    align-items                 : left;
+    color                       : gray;
+    font-size                   : 1.2rem;/*clamp(12px, 1.6vw, 14px);*/
+}
+
+.calib-input-lower
+{
+    font-size                   : 1.5rem;
+    margin                      : 10px 0px 10px 0px;
+    text-align                  : center;
+    width                       : 84px;
+}
+
+.calib-input-upper
+{
+    font-size                   : 1.5rem;
+    margin                      : 10px 0px 10px 5px;
+    text-align                  : center;
+    width                       : 84px;
 }
 
 .text-box
